@@ -1,0 +1,14 @@
+# Proposed baseline Python 3.11 dependencies (pin exact versions after local verification)
+Flask
+Flask-CORS
+nbformat
+ruff
+packaging
+pydantic>=2,<3
+SQLAlchemy>=2,<3
+python-dotenv
+docker
+httpx
+Jinja2
+pytest
+tenacity
