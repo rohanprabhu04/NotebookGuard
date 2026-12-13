@@ -2,7 +2,7 @@
 
 > **Purpose:** Single operational playbook so all 4 members can build **Frontend**, **Core Backend**, **AI Engine**, and **Sandbox & Verification** independently in parallel, then integrate cleanly with zero contract drift or merge conflicts.
 >
-> **Normative References:** [PROJECT_DETAILS.md](./PROJECT_DETAILS.md) · [BACKEND.md](./BACKEND.md) · [AI_ENGINE.md](./AI_ENGINE.md) · [FRONTEND.md](./FRONTEND.md) · [SANDBOX_VERIFICATION.md](./SANDBOX_VERIFICATION.md)
+> **Normative References:** [PROJECT_DETAILS.md](../spec/PROJECT_DETAILS.md) · [BACKEND.md](../spec/BACKEND.md) · [AI_ENGINE.md](../spec/AI_ENGINE.md) · [FRONTEND.md](../spec/FRONTEND.md) · [SANDBOX_VERIFICATION.md](../spec/SANDBOX_VERIFICATION.md)
 
 ---
 
@@ -31,7 +31,7 @@ Each component lives in isolated directories. **Do not edit another member's fil
 
 1. **Contract Freeze:**
    - Review `backend/app/schemas/dtos.py` and `frontend/src/types/api.ts`.
-   - Confirm REST envelope `{ "success": bool, "data": ..., "error": { "code", "message" } | null }` and all `/api/v1` paths from [BACKEND.md](./BACKEND.md).
+   - Confirm REST envelope `{ "success": bool, "data": ..., "error": { "code", "message" } | null }` and all `/api/v1` paths from [BACKEND.md](../spec/BACKEND.md).
    - Confirm internal Python signatures:
      - AI (`AI_ENGINE.md`): `analyze(context: AIContext) -> AIResult`, `analyze_failure(context: AIContext) -> AIResult`, `summarize(report_facts: dict) -> str`
      - Sandbox (`SANDBOX_VERIFICATION.md`): `get_environment(profile: str) -> Environment`, `execute_version(version: Version, files: list[ResourceRef], profile: str, execution_id: str | None) -> ExecutionControllerResult`, `verify(execution: Execution, baseline: Execution | None, issues: list[Issue], repairs: list[Repair], analysis_id: str | None) -> Verification`

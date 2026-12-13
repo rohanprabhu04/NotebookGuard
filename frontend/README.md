@@ -1,7 +1,7 @@
 # NotebookGuard Frontend (Owner: Member 1)
 
 React + Vite + Tailwind CSS (TypeScript recommended).
-See `../FRONTEND.md` and `../BACKEND.md` for full UI requirements and normative DTOs.
+See `../.agents/spec/FRONTEND.md` and `../.agents/spec/BACKEND.md` for full UI requirements and normative DTOs.
 
 ## Setup
 1. Initialize Vite + React + TypeScript + Tailwind inside `frontend/` (preserving `src/types/api.ts`, `src/api/client.ts`, `src/mocks/fixtures.ts`, and `.env.example`).
