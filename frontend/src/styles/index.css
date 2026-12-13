@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-paper-50: #fcfbf8;
+  --color-paper-100: #f6f4ee;
+  --color-paper-200: #ece8dc;
+  --color-paper-300: #dcd6c6;
+
+  --color-ink-950: #0f131a;
+  --color-ink-900: #14181f;
+  --color-ink-700: #333b48;
+  --color-ink-500: #5d6675;
+  --color-ink-400: #7c8594;
+
+  --color-cobalt-700: #163e72;
+  --color-cobalt-600: #1d4ed8;
+  --color-cobalt-500: #2563eb;
+
+  --color-rust-600: #b83b1d;
+  --color-rust-500: #c2410c;
+}
+
+:root {
+  color-scheme: light;
+  scrollbar-color: #c7c0ae #f6f4ee;
+  --ng-bg-canvas: #f6f4ee;
+  --ng-bg-surface: #ffffff;
+  --ng-bg-subtle: #efece3;
+  --ng-border: #ded8c8;
+  --ng-border-strong: #c8c0ac;
+  --ng-ink: #14181f;
+  --ng-ink-muted: #5d6675;
+  --ng-accent: #163e72;
+  --ng-signal: #b83b1d;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ng-bg-canvas);
+  color: var(--ng-ink);
+  margin: 0;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Subtle archival millimeter graph-paper texture for landing & header accents */
+.ng-lab-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 24, 31, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 24, 31, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.ng-surface {
+  background-color: var(--ng-bg-surface);
+  border: 1px solid var(--ng-border);
+  box-shadow: 0 1px 2px rgba(20, 24, 31, 0.04);
+}
+
+.ng-surface-interactive {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.ng-surface-interactive:hover {
+  border-color: var(--ng-border-strong);
+  box-shadow: 0 6px 20px -8px rgba(20, 24, 31, 0.12);
+}
+
+/* Dark precision code/terminal frame embedded intentionally for code & logs */
+.ng-code-well {
+  background-color: #11151c;
+  color: #e6ebf2;
+  border: 1px solid #242b38;
+}
+
+/* Accessible modal scroll containment per modern-web-guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 19, 26, 0.56);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Entrance animations respecting reduced-motion */
+@keyframes ng-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ng-reveal {
+  animation: ng-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ng-reveal-delay-1 {
+  animation-delay: 80ms;
+}
+
+.ng-reveal-delay-2 {
+  animation-delay: 160ms;
+}
+
+.ng-reveal-delay-3 {
+  animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-reveal,
+  .ng-reveal-delay-1,
+  .ng-reveal-delay-2,
+  .ng-reveal-delay-3 {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
