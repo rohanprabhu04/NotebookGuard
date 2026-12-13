@@ -1,12 +1,186 @@
-{# Jinja2 HTML report template (Owner: Member 2) - autoescape must be enabled in Jinja environment #}
+{# Jinja2 HTML report template (Owner: Member 2) - autoescape is enabled in Jinja environment #}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>NotebookGuard Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NotebookGuard Report — {{ report.notebook_id }}</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; color: #111827; max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+      h1, h2, h3 { color: #0f172a; margin-top: 1.75rem; }
+      .meta { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; margin: 1rem 0; }
+      .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; background: #e2e8f0; }
+      .badge-passed { background: #dcfce7; color: #166534; }
+      .badge-failed { background: #fee2e2; color: #991b1b; }
+      .badge-not_tested { background: #fef3c7; color: #92400e; }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+      th, td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+      th { background: #f1f5f9; }
+      pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.75rem; overflow-x: auto; font-size: 0.85rem; }
+      ul { padding-left: 1.25rem; }
+    </style>
   </head>
   <body>
     <h1>NotebookGuard Reproducibility Report</h1>
-    <p>Report template placeholder (Owner: Member 2).</p>
+    <div class="meta">
+      <p><strong>Notebook ID:</strong> {{ report.notebook_id }}</p>
+      <p><strong>Version ID:</strong> {{ report.version_id }}</p>
+      <p><strong>Analysis ID:</strong> {{ report.analysis_id }}</p>
+      <p>
+        <strong>Execution Reproducibility:</strong>
+        <span class="badge badge-{{ report.verification.execution_reproducibility }}">{{ report.verification.execution_reproducibility }}</span>
+        &nbsp;
+        <strong>Scientific Result Reproducibility:</strong>
+        <span class="badge badge-{{ report.verification.scientific_result_reproducibility }}">{{ report.verification.scientific_result_reproducibility }}</span>
+      </p>
+    </div>
+
+    <h2>Summary</h2>
+    <p>{{ report.summary }}</p>
+
+    <h2>Limitations &amp; Disclosures</h2>
+    <ul>
+      {% for item in report.limitations %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Execution Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Run</th>
+          <th>Execution ID</th>
+          <th>Status</th>
+          <th>Completed / Total Code Cells</th>
+          <th>Duration (ms)</th>
+          <th>Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baseline (Original)</td>
+          {% if report.baseline %}
+          <td>{{ report.baseline.execution_id }}</td>
+          <td>{{ report.baseline.status }}</td>
+          <td>{{ report.baseline.completed_code_cells }} / {{ report.baseline.total_code_cells }}</td>
+          <td>{{ report.baseline.duration_ms if report.baseline.duration_ms is not none else "N/A" }}</td>
+          <td>{{ report.baseline.error or "—" }}</td>
+          {% else %}
+          <td colspan="5">Not tested</td>
+          {% endif %}
+        </tr>
+        <tr>
+          <td>Selected Version</td>
+          <td>{{ report.execution.execution_id }}</td>
+          <td>{{ report.execution.status }}</td>
+          <td>{{ report.execution.completed_code_cells }} / {{ report.execution.total_code_cells }}</td>
+          <td>{{ report.execution.duration_ms if report.execution.duration_ms is not none else "N/A" }}</td>
+          <td>{{ report.execution.error or "—" }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Verification Checks</h2>
+    {% if report.verification.checks %}
+    <table>
+      <thead>
+        <tr>
+          <th>Check</th>
+          <th>Status</th>
+          <th>Issue ID</th>
+          <th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for chk in report.verification.checks %}
+        <tr>
+          <td>{{ chk.name }}</td>
+          <td><span class="badge badge-{{ chk.status }}">{{ chk.status }}</span></td>
+          <td>{{ chk.issue_id or "—" }}</td>
+          <td>
+            <ul>
+              {% for ev in chk.evidence %}
+              <li>{{ ev }}</li>
+              {% endfor %}
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No verification checks recorded.</p>
+    {% endif %}
+
+    <h2>Issues ({{ report.issues | length }})</h2>
+    {% if report.issues %}
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Cell</th>
+          <th>Severity</th>
+          <th>Status</th>
+          <th>Source</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for iss in report.issues %}
+        <tr>
+          <td>{{ iss.category }}</td>
+          <td>{{ (iss.cell_index + 1) if iss.cell_index is not none else "—" }} ({{ iss.cell_id or "notebook" }})</td>
+          <td>{{ iss.severity }}</td>
+          <td>{{ iss.status }}</td>
+          <td>{{ iss.source }}</td>
+          <td>{{ iss.message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No issues detected.</p>
+    {% endif %}
+
+    <h2>Repairs ({{ report.repairs | length }})</h2>
+    {% if report.repairs %}
+    <table>
+      <thead>
+        <tr>
+          <th>Repair ID</th>
+          <th>Issue ID</th>
+          <th>Decision</th>
+          <th>Applied Version</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rep in report.repairs %}
+        <tr>
+          <td>{{ rep.repair_id }}</td>
+          <td>{{ rep.issue_id }}</td>
+          <td>{{ rep.decision }}</td>
+          <td>{{ rep.applied_version_id or "—" }}</td>
+          <td>{{ rep.explanation }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No repairs proposed.</p>
+    {% endif %}
+
+    <h2>Tested Sandbox Environment</h2>
+    {% if report.execution.environment %}
+    <div class="meta">
+      <p><strong>Image:</strong> {{ report.execution.environment.image_id }}</p>
+      <p><strong>Python:</strong> {{ report.execution.environment.python_version }}</p>
+      <p><strong>Platform:</strong> {{ report.execution.environment.platform }}</p>
+      <p><strong>Network Enabled:</strong> {{ report.execution.environment.network_enabled }}</p>
+    </div>
+    {% else %}
+    <p>Environment manifest unavailable.</p>
+    {% endif %}
   </body>
 </html>
