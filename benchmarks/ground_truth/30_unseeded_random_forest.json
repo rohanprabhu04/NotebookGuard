@@ -1,0 +1,29 @@
+{
+  "fixture_id": "30_unseeded_random_forest",
+  "notebook_path": "benchmarks/notebooks/30_unseeded_random_forest.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "passed",
+    "total_code_cells": 1,
+    "completed_code_cells": 1,
+    "failed_cell_id": null,
+    "error_type": null
+  },
+  "expected_issues": [
+    {
+      "category": "randomness",
+      "cell_id": "c30_rf",
+      "severity": "low"
+    }
+  ],
+  "repairable": true,
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Runs cleanly, but unseeded stochastic calls must be surfaced."
+}

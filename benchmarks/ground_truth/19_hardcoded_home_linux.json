@@ -1,0 +1,36 @@
+{
+  "fixture_id": "19_hardcoded_home_linux",
+  "notebook_path": "benchmarks/notebooks/19_hardcoded_home_linux.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/metrics_sample.csv",
+      "staged_relative_path": "data/metrics_sample.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 1,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c19_load",
+    "error_type": "FileNotFoundError"
+  },
+  "expected_issues": [
+    {
+      "category": "hardcoded_path",
+      "cell_id": "c19_load",
+      "severity": "high"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "replace_cell",
+      "cell_id": "c19_load",
+      "target_path": "data/metrics_sample.csv"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Linux /home path replaced with staged data/metrics_sample.csv."
+}

@@ -1,0 +1,37 @@
+{
+  "fixture_id": "04_hardcoded_path",
+  "notebook_path": "benchmarks/notebooks/04_hardcoded_path.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c04_load",
+    "error_type": "FileNotFoundError"
+  },
+  "expected_issues": [
+    {
+      "category": "hardcoded_path",
+      "cell_id": "c04_load",
+      "severity": "high",
+      "literal": "C:/Users/Alice/Documents/data.csv"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "replace_cell",
+      "cell_id": "c04_load",
+      "target_path": "data/data.csv"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Gate 1 vertical-slice fixture: baseline fails with FileNotFoundError, repaired path data/data.csv passes in fresh container."
+}

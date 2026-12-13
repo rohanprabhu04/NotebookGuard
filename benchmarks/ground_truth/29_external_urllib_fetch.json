@@ -1,0 +1,24 @@
+{
+  "fixture_id": "29_external_urllib_fetch",
+  "notebook_path": "benchmarks/notebooks/29_external_urllib_fetch.ipynb",
+  "supporting_files": [],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 1,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c29_req",
+    "error_type": "URLError"
+  },
+  "expected_issues": [
+    {
+      "category": "external_resource",
+      "cell_id": "c29_req",
+      "severity": "medium"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "failed"
+  },
+  "notes": "Outbound network blocked in sandbox."
+}

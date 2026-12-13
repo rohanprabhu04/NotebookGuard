@@ -1,0 +1,41 @@
+{
+  "fixture_id": "15_order_helper_after_call",
+  "notebook_path": "benchmarks/notebooks/15_order_helper_after_call.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 3,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c15_call",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "execution_order",
+      "cell_id": "c15_call",
+      "severity": "high"
+    },
+    {
+      "category": "execution_count",
+      "cell_id": "c15_def",
+      "severity": "low"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "move_cell",
+      "cell_id": "c15_def",
+      "before_cell_id": "c15_call"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Helper function defined below usage."
+}

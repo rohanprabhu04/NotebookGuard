@@ -1,0 +1,24 @@
+{
+  "fixture_id": "34_non_python_bash_magic",
+  "notebook_path": "benchmarks/notebooks/34_non_python_bash_magic.ipynb",
+  "supporting_files": [],
+  "expected_baseline_execution": {
+    "status": "passed",
+    "total_code_cells": 2,
+    "completed_code_cells": 2,
+    "failed_cell_id": null,
+    "error_type": null
+  },
+  "expected_issues": [
+    {
+      "category": "unsupported_syntax",
+      "cell_id": "c34_bash",
+      "severity": "low"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Non-Python cell magic skipped by Python AST."
+}

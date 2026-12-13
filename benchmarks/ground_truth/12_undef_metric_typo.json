@@ -1,0 +1,29 @@
+{
+  "fixture_id": "12_undef_metric_typo",
+  "notebook_path": "benchmarks/notebooks/12_undef_metric_typo.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c12_eval",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "undefined_variable",
+      "cell_id": "c12_eval",
+      "severity": "high"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "not_applicable"
+  },
+  "notes": "Undefined y_preds."
+}

@@ -1,0 +1,24 @@
+{
+  "fixture_id": "31_unseeded_numpy_rng",
+  "notebook_path": "benchmarks/notebooks/31_unseeded_numpy_rng.ipynb",
+  "supporting_files": [],
+  "expected_baseline_execution": {
+    "status": "passed",
+    "total_code_cells": 1,
+    "completed_code_cells": 1,
+    "failed_cell_id": null,
+    "error_type": null
+  },
+  "expected_issues": [
+    {
+      "category": "randomness",
+      "cell_id": "c31_np",
+      "severity": "low"
+    }
+  ],
+  "repairable": true,
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Unseeded np.random.normal."
+}

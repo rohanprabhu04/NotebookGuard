@@ -1,0 +1,29 @@
+{
+  "fixture_id": "33_syntax_error",
+  "notebook_path": "benchmarks/notebooks/33_syntax_error.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 1,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c33_syn",
+    "error_type": "SyntaxError"
+  },
+  "expected_issues": [
+    {
+      "category": "unsupported_syntax",
+      "cell_id": "c33_syn",
+      "severity": "high"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "not_applicable"
+  },
+  "notes": "Unclosed parenthesis SyntaxError."
+}

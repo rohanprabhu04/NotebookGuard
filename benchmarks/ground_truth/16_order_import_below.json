@@ -1,0 +1,36 @@
+{
+  "fixture_id": "16_order_import_below",
+  "notebook_path": "benchmarks/notebooks/16_order_import_below.ipynb",
+  "supporting_files": [],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c16_use",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "execution_order",
+      "cell_id": "c16_use",
+      "severity": "high"
+    },
+    {
+      "category": "execution_count",
+      "cell_id": "c16_imp",
+      "severity": "low"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "move_cell",
+      "cell_id": "c16_imp",
+      "before_cell_id": "c16_use"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Import numpy placed below array creation."
+}
