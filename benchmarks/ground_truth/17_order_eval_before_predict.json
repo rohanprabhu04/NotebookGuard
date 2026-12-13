@@ -1,0 +1,41 @@
+{
+  "fixture_id": "17_order_eval_before_predict",
+  "notebook_path": "benchmarks/notebooks/17_order_eval_before_predict.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 3,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c17_eval",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "execution_order",
+      "cell_id": "c17_eval",
+      "severity": "high"
+    },
+    {
+      "category": "execution_count",
+      "cell_id": "c17_pred",
+      "severity": "low"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "move_cell",
+      "cell_id": "c17_pred",
+      "before_cell_id": "c17_eval"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Prediction cell placed after evaluation cell."
+}

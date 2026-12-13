@@ -1,0 +1,36 @@
+{
+  "fixture_id": "20_hardcoded_win_backslash",
+  "notebook_path": "benchmarks/notebooks/20_hardcoded_win_backslash.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 1,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c20_load",
+    "error_type": "FileNotFoundError"
+  },
+  "expected_issues": [
+    {
+      "category": "hardcoded_path",
+      "cell_id": "c20_load",
+      "severity": "high"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "replace_cell",
+      "cell_id": "c20_load",
+      "target_path": "data/data.csv"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Windows backslash path replaced with staged data/data.csv."
+}

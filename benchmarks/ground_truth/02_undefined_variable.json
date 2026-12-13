@@ -1,0 +1,31 @@
+{
+  "fixture_id": "02_undefined_variable",
+  "notebook_path": "benchmarks/notebooks/02_undefined_variable.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c02_transform",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "undefined_variable",
+      "cell_id": "c02_transform",
+      "severity": "high",
+      "symbol": "scale_factor"
+    }
+  ],
+  "repairable": false,
+  "requires_human_input": true,
+  "expected_post_repair_execution": {
+    "status": "not_applicable"
+  },
+  "notes": "Saved outputs exist from hidden kernel state, but scale_factor is undefined and cannot be invented without human input."
+}

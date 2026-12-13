@@ -1,0 +1,29 @@
+{
+  "fixture_id": "11_undef_hidden_state",
+  "notebook_path": "benchmarks/notebooks/11_undef_hidden_state.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c11_filter",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "undefined_variable",
+      "cell_id": "c11_filter",
+      "severity": "high"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "not_applicable"
+  },
+  "notes": "cutoff_value came from deleted cell."
+}

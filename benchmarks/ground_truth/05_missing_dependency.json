@@ -1,0 +1,30 @@
+{
+  "fixture_id": "05_missing_dependency",
+  "notebook_path": "benchmarks/notebooks/05_missing_dependency.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c05_import",
+    "error_type": "ModuleNotFoundError"
+  },
+  "expected_issues": [
+    {
+      "category": "missing_dependency",
+      "cell_id": "c05_import",
+      "severity": "high",
+      "package": "xgboost"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "failed"
+  },
+  "notes": "Unfixable within pinned cpu-ml sandbox (no arbitrary pip install or library substitution allowed in MVP)."
+}

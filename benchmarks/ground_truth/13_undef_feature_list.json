@@ -1,0 +1,29 @@
+{
+  "fixture_id": "13_undef_feature_list",
+  "notebook_path": "benchmarks/notebooks/13_undef_feature_list.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/metrics_sample.csv",
+      "staged_relative_path": "data/metrics_sample.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c13_select",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "undefined_variable",
+      "cell_id": "c13_select",
+      "severity": "high"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "not_applicable"
+  },
+  "notes": "selected_features never defined."
+}

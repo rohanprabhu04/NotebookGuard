@@ -1,0 +1,29 @@
+{
+  "fixture_id": "32_nonmonotonic_exec_counts",
+  "notebook_path": "benchmarks/notebooks/32_nonmonotonic_exec_counts.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "passed",
+    "total_code_cells": 2,
+    "completed_code_cells": 2,
+    "failed_cell_id": null,
+    "error_type": null
+  },
+  "expected_issues": [
+    {
+      "category": "execution_count",
+      "cell_id": "c32_b",
+      "severity": "low"
+    }
+  ],
+  "repairable": false,
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Non-monotonic saved counts [5, 2], valid top-to-bottom order."
+}

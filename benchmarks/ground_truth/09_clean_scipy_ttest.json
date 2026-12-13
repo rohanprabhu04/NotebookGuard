@@ -1,0 +1,23 @@
+{
+  "fixture_id": "09_clean_scipy_ttest",
+  "notebook_path": "benchmarks/notebooks/09_clean_scipy_ttest.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "passed",
+    "total_code_cells": 1,
+    "completed_code_cells": 1,
+    "failed_cell_id": null,
+    "error_type": null
+  },
+  "expected_issues": [],
+  "repairable": true,
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Clean scipy.stats control."
+}

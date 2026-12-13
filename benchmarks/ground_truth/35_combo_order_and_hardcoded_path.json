@@ -1,0 +1,51 @@
+{
+  "fixture_id": "35_combo_order_and_hardcoded_path",
+  "notebook_path": "benchmarks/notebooks/35_combo_order_and_hardcoded_path.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 2,
+    "completed_code_cells": 0,
+    "failed_cell_id": "c35_split",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "execution_order",
+      "cell_id": "c35_split",
+      "severity": "high"
+    },
+    {
+      "category": "hardcoded_path",
+      "cell_id": "c35_load",
+      "severity": "high"
+    },
+    {
+      "category": "execution_count",
+      "cell_id": "c35_load",
+      "severity": "low"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "replace_cell",
+      "cell_id": "c35_load",
+      "target_path": "data/data.csv"
+    },
+    {
+      "op": "move_cell",
+      "cell_id": "c35_load",
+      "before_cell_id": "c35_split"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Combined execution_order + hardcoded_path repairable with replace_cell + move_cell."
+}

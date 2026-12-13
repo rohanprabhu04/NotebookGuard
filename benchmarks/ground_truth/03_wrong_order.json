@@ -1,0 +1,37 @@
+{
+  "fixture_id": "03_wrong_order",
+  "notebook_path": "benchmarks/notebooks/03_wrong_order.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 4,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c03_train",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "execution_order",
+      "cell_id": "c03_train",
+      "severity": "high",
+      "symbols": ["X_train", "y_train"]
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "move_cell",
+      "cell_id": "c03_split",
+      "before_cell_id": "c03_train"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Training cell runs before split cell; moving c03_split before c03_train restores valid top-to-bottom execution."
+}

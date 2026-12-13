@@ -1,0 +1,41 @@
+{
+  "fixture_id": "14_order_scaler_before_fit",
+  "notebook_path": "benchmarks/notebooks/14_order_scaler_before_fit.ipynb",
+  "supporting_files": [
+    {
+      "source_path": "benchmarks/notebooks/data/data.csv",
+      "staged_relative_path": "data/data.csv"
+    }
+  ],
+  "expected_baseline_execution": {
+    "status": "failed",
+    "total_code_cells": 3,
+    "completed_code_cells": 1,
+    "failed_cell_id": "c14_transform",
+    "error_type": "NameError"
+  },
+  "expected_issues": [
+    {
+      "category": "execution_order",
+      "cell_id": "c14_transform",
+      "severity": "high"
+    },
+    {
+      "category": "execution_count",
+      "cell_id": "c14_fit",
+      "severity": "low"
+    }
+  ],
+  "repairable": true,
+  "expected_repair_operations": [
+    {
+      "op": "move_cell",
+      "cell_id": "c14_fit",
+      "before_cell_id": "c14_transform"
+    }
+  ],
+  "expected_post_repair_execution": {
+    "status": "passed"
+  },
+  "notes": "Moving c14_fit before c14_transform resolves order."
+}
