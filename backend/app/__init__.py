@@ -15,6 +15,7 @@ from app.services.repair_service import RepairService
 from app.services.report_service import ReportService
 from app.services.storage_service import StorageService
 
+from typing import TYPE_CHECKING
 
 def create_app(
     settings: Settings | None = None,

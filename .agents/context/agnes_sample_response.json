@@ -1,0 +1,20 @@
+{
+  "id": "chatcmpl-sanitized-fixture-001",
+  "object": "chat.completion",
+  "model": "agnes-3.0-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"summary\":\"Cell c3 fails with FileNotFoundError due to a machine-specific path; an uploaded dataset exists at data/dataset.csv.\",\"proposals\":[{\"existing_issue_id\":\"i1\",\"category\":\"hardcoded_path\",\"cell_id\":\"c3\",\"severity\":\"high\",\"message\":\"Machine-specific path\",\"evidence\":[\"FileNotFoundError in c3\"],\"explanation\":\"The supplied file is available at data/dataset.csv; confirm it is the intended dataset.\",\"assumptions\":[\"Uploaded dataset is the intended input\"],\"operations\":[{\"op\":\"replace_cell\",\"cell_id\":\"c3\",\"replacement_source\":\"data = pd.read_csv('data/dataset.csv')\"}]}]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 412,
+    "completion_tokens": 128,
+    "total_tokens": 540
+  }
+}
